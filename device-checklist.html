@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NexVitals | Device Checklist</title><link rel="stylesheet" href="style.css"></head><body>
+<aside class="sidebar"><div class="brand"><span class="brand-plus">+</span> NextVitals</div><div class="side-caption">PATIENT &amp; STAFF<br>WORKFLOW</div><nav class="workflow"><a class="nav-item " href="#"><span>01</span>Identify patient</a><a class="nav-item " href="#"><span>02</span>Consent & profile</a><a class="nav-item " href="#"><span>03</span>Select health tests</a><a class="nav-item active" href="device-checklist.html"><span>04</span>Device connection</a><a class="nav-item " href="#"><span>05</span>Health history</a><a class="nav-item " href="weight-ready.html"><span>06</span>Measurements</a><a class="nav-item " href="#"><span>07</span>Results & report</a></nav><div class="side-bottom"><strong>NEXVITALS V1</strong><br><br>Design prototype<br>No connected hardware</div></aside>
+<main class="main"><header class="topbar"><strong>Health checkup</strong><div class="top-actions"><span>DESIGN PROTOTYPE</span><a href="#" onclick="alert('NexVitals design prototype. No live patient data or hardware is connected.');return false;">Help</a></div></header>
+<section class="workspace"><section class="page"><div class="eyebrow">5 · DEVICE CHECKLIST</div><h1>Device connection status</h1>
+<p class="summary">Connected: <b id="connectedCount">3</b> of 5 <i></i> Connecting: <b id="connectingCount">1</b> <i></i> Disconnected: <b id="disconnectedCount">1</b></p>
+<div class="panel checklist-panel"><div class="device-list">
+<div class="device-row"><span>Height device</span><b class="status connected">Connected</b></div>
+<div class="device-row"><span>Weighing scale</span><b class="status connected">Connected</b></div>
+<div class="device-row"><span>Thermometer</span><b class="status connecting">Connecting...</b></div>
+<div class="device-row"><span>Pulse oximeter</span><b class="status connected">Connected</b></div>
+<div class="device-row"><span>BP monitor</span><b class="status disconnected">Disconnected</b></div></div>
+<div class="button-row"><button class="btn secondary" id="refreshBtn">Refresh status</button><a class="btn primary" href="device-connection.html">Continue</a></div></div></section></section>
+<footer class="footer"><span>All connection statuses shown are examples only.</span><span>07 / 40</span></footer></main><script src="script.js"></script></body></html>
