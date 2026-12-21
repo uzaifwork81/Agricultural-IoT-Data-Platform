@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | CognivoSoft Agri IoT</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <main class="auth-layout">
+    <aside class="visual-panel">
+      <a class="brand" href="login.html"><span class="brand-icon" aria-hidden="true">✳</span><span>CognivoSoft<small>AGRICULTURAL IoT</small></span></a>
+      <div class="visual-copy">
+        <h1>Better insights.<br>Better harvests.</h1>
+        <p>Connect with your farm, monitor field conditions and make smarter agricultural decisions.</p>
+        <div class="field-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="field-line line-one"></div><div class="field-line line-two"></div><div class="field-line line-three"></div></div>
+        <div class="insight"><span class="insight-icon" aria-hidden="true">↗</span><div><strong>Connected agriculture</strong><small>Monitor your fields in one place.</small></div></div>
+      </div>
+      <p class="panel-footer">CognivoSoft Technologies Pvt. Ltd.</p>
+    </aside>
+    <section class="form-panel" aria-labelledby="form-title">
+      <div class="mobile-brand"><span class="brand-icon" aria-hidden="true">✳</span>CognivoSoft Agri IoT</div>
+      <div class="form-card">
+        <h2 id="form-title">Welcome back</h2>
+        <p class="subtitle">Log in to your agricultural IoT account.</p>
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required aria-describedby="email-error">
+            <small class="error" id="email-error"></small>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-field">
+              <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required aria-describedby="password-error">
+              <button type="button" class="password-toggle" data-target="password" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <small class="error" id="password-error"></small>
+          </div>
+          <button class="primary-button" type="submit">Log in <span aria-hidden="true">→</span></button>
+          <p class="form-message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="account-switch">Don't have an account? <a href="signup.html">Sign up</a></p>
+        <div class="demo-note">Frontend prototype · No account data is stored.</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
