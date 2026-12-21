@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexVitals</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside data-menu="checkup" data-active="health"></aside>
+<div class="page">
+ <header><span>Health checkup</span><small>DESIGN PROTOTYPE</small><a href="help.html">Help</a></header>
+ <main>
+ 
+ <div class="eyebrow">11 · Allergies</div><h1>Do you have any allergies?</h1>
+ <form class="card inner" id="allergyForm">
+  <div class="choices">
+   <label class="opt"><input type="radio" name="allergy" value="yes"> Yes</label>
+   <label class="opt"><input type="radio" name="allergy" value="no"> No</label>
+   <label class="opt"><input type="radio" name="allergy" value="unsure"> Not sure</label>
+  </div>
+  <label class="field">If Yes: enter allergy details in text box<input name="details" placeholder="If Yes: enter allergy details in text box"></label>
+  <label class="field">Reaction or additional details (if known)<input name="reaction" placeholder="Reaction or additional details (if known)"></label>
+  <p class="note">Example: medicine, food or material allergy</p>
+  <p class="msg" id="allergyMsg" role="alert"></p>
+  <div class="btns"><button type="button" data-go="device.html">Back</button><button class="primary">Start selected tests</button></div>
+ </form>
+
+ </main>
+</div>
+<script src="js/app.js"></script>
+
+<script>
+$('#allergyForm').onsubmit = e => {
+ e.preventDefault();
+ const answer = $('[name=allergy]:checked');
+ if (!answer) $('#allergyMsg').textContent = 'Choose Yes, No or Not sure.';
+ else if (answer.value === 'yes' && !$('[name=details]').value.trim()) $('#allergyMsg').textContent = 'Enter the allergy details.';
+ else go('measure.html');
+};
+</script>
+
+</body>
+</html>

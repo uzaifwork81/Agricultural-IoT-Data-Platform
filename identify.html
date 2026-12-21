@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexVitals</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside data-menu="checkup" data-active="identify"></aside>
+<div class="page">
+ <header><span>Health checkup</span><small>DESIGN PROTOTYPE</small><a href="help.html">Help</a></header>
+ <main>
+ 
+ <div class="eyebrow">Step 1 of 7</div><h1>Identify patient</h1>
+ <form class="card" id="idForm" novalidate>
+  <label>Patient ID<input id="pid" placeholder="Example: KIO-7KQ3MP"></label>
+  <p class="msg" id="idMsg" role="alert"></p>
+  <div class="btns"><button type="button" data-go="index.html">Cancel</button><button class="primary">Continue</button></div>
+ </form>
+
+ </main>
+</div>
+<script src="js/app.js"></script>
+
+<script>
+$('#idForm').onsubmit = e => {
+ e.preventDefault();
+ if ($('#pid').value.trim()) go('consent.html'); else $('#idMsg').textContent = 'Enter a patient ID.';
+};
+</script>
+
+</body>
+</html>

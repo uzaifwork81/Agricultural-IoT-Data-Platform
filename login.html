@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexVitals</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside data-menu="staff" data-active="login"></aside>
+<div class="page">
+ <header><span>Authorized sign-in</span><small>DESIGN PROTOTYPE</small><a href="help.html">Help</a></header>
+ <main>
+ 
+ <div class="eyebrow">Authorized sign-in</div><h1>Staff / Admin login</h1>
+ <p class="sub">Access is based on assigned role and permissions.</p>
+ <form class="card" id="loginForm" novalidate>
+  <label>Staff or Admin ID<input id="uid" placeholder="Staff or Admin ID" autocomplete="username"></label>
+  <label>Password: ••••••••<input id="pwd" type="password" placeholder="••••••••" autocomplete="current-password"></label>
+  <p class="msg" id="msg" role="alert"></p>
+  <div class="btns"><button type="button" data-go="index.html">Cancel</button><button class="primary">Sign in</button></div>
+ </form>
+
+ </main>
+</div>
+<script src="js/app.js"></script>
+
+<script>
+// Prototype only: replace with a server-side check
+$('#loginForm').onsubmit = e => {
+ e.preventDefault();
+ if (!$('#uid').value.trim() || !$('#pwd').value) { $('#msg').textContent = 'Enter both ID and password.'; return; }
+ go('index.html');
+};
+</script>
+
+</body>
+</html>

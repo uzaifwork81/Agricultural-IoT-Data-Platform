@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexVitals</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside data-menu="checkup" data-active="tests"></aside>
+<div class="page">
+ <header><span>Health checkup</span><small>DESIGN PROTOTYPE</small><a href="help.html">Help</a></header>
+ <main>
+ 
+ <div class="eyebrow">Select tests</div><h1>Select your health tests</h1>
+ <p class="sub">Tap a test to select or deselect it. Select all to choose all five.</p>
+ <div class="card inner">
+  <label class="all"><input type="checkbox" id="all"> Select all tests</label>
+  <label class="opt"><input type="checkbox" class="test" checked> Height measurement</label>
+  <label class="opt"><input type="checkbox" class="test" checked> Weight measurement</label>
+  <label class="opt"><input type="checkbox" class="test" > Body temperature</label>
+  <label class="opt"><input type="checkbox" class="test" checked> SpO₂ and pulse rate</label>
+  <label class="opt"><input type="checkbox" class="test" checked> Blood pressure</label>
+  <p class="sub" style="margin:8px 0 0;font-size:14px">BMI (Body Mass Index) is calculated automatically.</p>
+  <p class="note">Example: <span id="count">4</span> of 5 selected • Unchecked tests are not performed • Select at least one to continue.</p>
+  <p class="msg" id="testMsg" role="alert"></p>
+  <div class="btns"><button data-go="consent.html">Back</button><button class="primary" id="testsNext">Continue</button></div>
+ </div>
+
+ </main>
+</div>
+<script src="js/app.js"></script>
+
+<script>
+const tests = [...document.querySelectorAll('.test')];
+function update(){
+ const n = tests.filter(t => t.checked).length;
+ $('#count').textContent = n;
+ $('#all').checked = n === tests.length;
+}
+tests.forEach(t => t.onchange = update);
+$('#all').onchange = () => { tests.forEach(t => t.checked = $('#all').checked); update(); };
+update();
+$('#testsNext').onclick = () => {
+ if (tests.some(t => t.checked)) go('device.html'); else $('#testMsg').textContent = 'Select at least one test.';
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexVitals</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside data-menu="staff" data-active="dashboard"></aside>
+<div class="page">
+ <header><span>NexVitals | Dashboard</span><small>DESIGN PROTOTYPE</small><a href="help.html">Help</a></header>
+ <main>
+ 
+ <div class="eyebrow">NexVitals | Dashboard</div><h1>Monitoring dashboard</h1>
+ <div class="grid">
+  <div class="card">Patients<b>24</b></div><div class="card">Checkups<b>38</b></div><div class="card">Reports<b>35</b></div>
+ </div>
+ <div class="card">
+  <div class="filters">
+   <input id="q" placeholder="Search patient ID / name" aria-label="Search patient ID or name">
+   <input id="f" placeholder="Filter by status" aria-label="Filter by status">
+  </div>
+  <div class="scroll"><table>
+   <thead><tr><th>Patient ID</th><th>Patient name</th><th>Status</th><th>Action</th></tr></thead>
+   <tbody id="patients">
+    <tr><td>KIO-7KQ3MP</td><td>Demo Patient</td><td class="ok">Completed</td><td><a class="link" href="report.html">View report</a></td></tr>
+    <tr><td>KIO-3HX9LA</td><td>Demo Patient 2</td><td class="ok">Partial</td><td><a class="link" href="partial.html">View record</a></td></tr>
+   </tbody>
+  </table></div>
+ </div>
+ <div class="btns"><button class="primary" data-go="identify.html">Start new checkup</button><button data-go="reports.html">View authorized records</button><button class="primary" data-go="login.html">Logout</button></div>
+
+ </main>
+</div>
+<script src="js/app.js"></script>
+
+<script>
+function filter(){
+ const q = $('#q').value.toLowerCase(), f = $('#f').value.toLowerCase();
+ document.querySelectorAll('#patients tr').forEach(r => {
+  const c = r.cells;
+  r.hidden = !((c[0].textContent + ' ' + c[1].textContent).toLowerCase().includes(q) && c[2].textContent.toLowerCase().includes(f));
+ });
+}
+$('#q').oninput = $('#f').oninput = filter;
+</script>
+
+</body>
+</html>
