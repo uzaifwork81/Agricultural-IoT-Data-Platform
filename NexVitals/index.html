@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NexVitals – Health checkup</title><link rel="stylesheet" href="css/style.css"><script defer src="js/script.js"></script></head>
+<body>
+<aside class="sidebar">
+  <div class="branding"><button class="logo" type="button" id="home">+ NextVitals</button><p>PATIENT &amp; STAFF<br>WORKFLOW</p></div>
+  <nav aria-label="Health checkup stages">
+    <button data-stage="1">01 <span>Identify patient</span></button>
+    <button data-stage="2">02 <span>Consent &amp; profile</span></button>
+    <button data-stage="3">03 <span>Select health tests</span></button>
+    <button data-stage="4">04 <span>Device connection</span></button>
+    <button data-stage="5">05 <span>Health history</span></button>
+    <button data-stage="6">06 <span>Measurements</span></button>
+    <button data-stage="7">07 <span>Results &amp; report</span></button>
+  </nav>
+</aside>
+<main>
+<header><strong>Health checkup</strong><div><span>DESIGN PROTOTYPE</span><button class="help" id="help">Help</button></div></header>
+<div class="content">
+<section id="welcome" class="page">
+<h1>Welcome</h1><p class="description">Tap Start to begin your health check.</p>
+<div class="welcome-card"><div class="welcome-left"><div class="brand">NextVitals</div><h2>Your health check.<br>One step at a time.</h2><p class="muted uppercase">PATIENT &amp; STAFF WORKFLOW</p><button class="primary" id="start">Start</button></div><div class="welcome-right"><p class="eyebrow">NEXVITALS V1</p><h2>Health screening</h2><p>01 &nbsp; Identify patient</p><p>02 &nbsp; Select health tests</p><p>03 &nbsp; Measurements</p><p>04 &nbsp; Health screening report</p></div></div>
+</section>
+<section id="identify" class="page" hidden>
+<p class="eyebrow">1 · IDENTIFY</p><h1>Find your record</h1><p class="description">Enter your existing Patient ID.</p>
+<form class="card" id="identifyForm"><label for="patientId">Patient ID</label><input id="patientId" value="KIO-7KQ3MP" required autocomplete="off"><div class="info">No Patient ID? Register as a new patient.</div><p class="error" id="identifyError" role="alert"></p><div class="actions"><button type="button" id="newPatient">Register</button><button class="primary" type="submit">Confirm</button></div></form>
+</section>
+<section id="verify" class="page" hidden>
+<p class="eyebrow">VERIFY IDENTITY</p><h1>Verify your identity</h1><p class="description">Use registered mobile OTP or approved staff verification.</p>
+<form class="card" id="verifyForm"><div class="field"><label for="verifiedId">Patient ID</label><input id="verifiedId" readonly></div><div class="field"><label for="otp">Verification code</label><input id="otp" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" required autocomplete="off"></div><p class="error" id="otpError" role="alert"></p><div class="actions"><button type="button" id="verifyBack">Back</button><button type="submit" class="primary">Verify &amp; login</button></div></form>
+</section>
+<section id="consent" class="page" hidden>
+<p class="eyebrow">2 · CONSENT</p><h1>Before we start</h1><div class="card"><h2 class="consent-title">We collect readings and answers for health screening.</h2><p class="description">Agree to continue to registration or test selection.</p><div class="info">You may decline and stop the checkup.</div><div class="actions"><button id="decline">Do not agree</button><button class="primary" id="agree">Agree</button></div></div>
+</section>
+<section id="register" class="page" hidden>
+<p class="eyebrow">3 · REGISTER</p><h1>Create your patient profile</h1>
+<form class="card" id="registerForm"><div class="form-grid">
+<div class="field"><label for="firstName">First name</label><input id="firstName" placeholder="First name" required></div>
+<div class="field"><label for="middleName">Middle name</label><input id="middleName" placeholder="Middle name"></div>
+<div class="field"><label for="lastName">Last name</label><input id="lastName" placeholder="Last name" required></div>
+<div class="field"><label for="mobile">Mobile number</label><input id="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="Mobile number" required></div>
+<div class="field"><label for="aadhaar">Aadhaar number (optional)</label><input id="aadhaar" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" placeholder="Aadhaar number (optional)" title="Dummy data only"></div>
+<div class="field"><label for="dob">Date of birth (DD/MM/YYYY)</label><input id="dob" placeholder="Date of birth (DD/MM/YYYY)" maxlength="10" required></div>
+<div class="field"><label for="age">Age (calculated)</label><input id="age" placeholder="Age (calculated)" readonly></div>
+<div class="field"><label for="gender">Gender</label><select id="gender" required><option value="">Gender</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></div>
+</div><p class="error" id="registerError" role="alert"></p><div class="actions"><button type="button" id="registerBack">Back</button><button type="submit" class="primary">Create profile &amp; verify</button></div></form>
+</section>
+<section id="tests" class="page" hidden>
+<p class="eyebrow">SELECT TESTS</p><h1>Select your health tests</h1><p class="description">Tap a test to select or deselect it. Select all to choose all five.</p>
+<form class="card" id="testForm"><label class="select-all"><input type="checkbox" id="selectAll"> Select all tests</label>
+<label class="test-option"><input type="checkbox" name="test" value="height" checked> Height measurement</label>
+<label class="test-option"><input type="checkbox" name="test" value="weight" checked> Weight measurement</label>
+<label class="test-option"><input type="checkbox" name="test" value="temperature"> Body temperature</label>
+<label class="test-option"><input type="checkbox" name="test" value="spo2" checked> SpO₂ and pulse rate</label>
+<label class="test-option"><input type="checkbox" name="test" value="bp" checked> Blood pressure</label>
+<p class="muted">BMI (Body Mass Index) can be calculated when height and weight are available.</p><p class="muted small" id="testCount" aria-live="polite"></p><p class="error" id="testError" role="alert"></p><div class="actions"><button type="button" id="testsBack">Back</button><button class="primary" type="submit">Continue</button></div></form>
+</section>
+<section id="devices" class="page" hidden>
+<p class="eyebrow">5 · DEVICE CHECKLIST</p><h1>Device connection status</h1><p class="description" id="deviceSummary" aria-live="polite"></p>
+<div class="card"><div id="deviceList"></div><p class="muted small">Simulated device connections — demonstration only.</p><div class="actions"><button id="refresh">Refresh status</button><button class="primary" id="finish">Continue</button></div></div>
+</section>
+<!-- Extended demo screens (not supplied in the original screenshots) -->
+<section id="symptoms" class="page" hidden>
+<p class="eyebrow">5 · HEALTH HISTORY</p><h1>Do you have any symptoms?</h1><p class="description">Select the symptoms you are experiencing, if any.</p>
+<form class="card" id="symptomForm"><div class="form-grid">
+<label class="test-option"><input type="checkbox" name="symptom" value="Headache"> Headache</label>
+<label class="test-option"><input type="checkbox" name="symptom" value="Fever"> Fever</label>
+<label class="test-option"><input type="checkbox" name="symptom" value="Cough"> Cough</label>
+<label class="test-option"><input type="checkbox" name="symptom" value="Fatigue"> Fatigue</label>
+<label class="test-option"><input type="checkbox" name="symptom" value="Dizziness"> Dizziness</label>
+<label class="test-option"><input type="checkbox" name="symptom" value="Other"> Other</label>
+</div><label class="test-option"><input type="checkbox" id="noSymptoms"> No symptoms</label>
+<div class="field"><label for="symptomNotes">Additional details (optional)</label><textarea id="symptomNotes" rows="3" placeholder="Enter dummy details"></textarea></div>
+<p class="error" id="symptomError" role="alert"></p><div class="actions"><button type="button" id="symptomsBack">Back</button><button class="primary" type="submit">Continue</button></div></form>
+</section>
+<section id="medicines" class="page" hidden>
+<p class="eyebrow">5 · HEALTH HISTORY</p><h1>Are you taking any medicines?</h1><p class="description">Record your current medication information.</p>
+<form class="card" id="medicineForm"><label class="test-option"><input type="radio" name="medicine" value="Yes" required> Yes</label><label class="test-option"><input type="radio" name="medicine" value="No" required> No</label><label class="test-option"><input type="radio" name="medicine" value="Not sure" required> Not sure</label>
+<div class="field" id="medicineDetails" hidden><label for="medicineNames">Medicine names (dummy data only)</label><textarea id="medicineNames" rows="3" placeholder="Enter fictional medicine names"></textarea></div>
+<div class="actions"><button type="button" id="medicinesBack">Back</button><button type="submit" class="primary">Continue</button></div></form>
+</section>
+<section id="measurements" class="page" hidden>
+<p class="eyebrow">6 · MEASUREMENTS</p><h1>Take your measurements</h1><p class="description">Capture demonstration readings for the tests you selected.</p>
+<div class="card"><div id="measureList"></div><div class="info">These are sample readings, not actual device measurements.</div><div class="actions"><button id="measureBack">Back</button><button id="capture" class="primary">Capture demo readings</button><button id="viewResults" disabled>View results</button></div></div>
+</section>
+<section id="results" class="page" hidden>
+<p class="eyebrow">7 · RESULTS</p><h1>Your health checkup results</h1><p class="description">Review the simulated measurements and health history.</p>
+<div class="card"><div id="resultList"></div><div class="info">Demonstration only. These readings do not represent a clinical assessment.</div><div class="actions"><button id="resultsBack">Back</button><button class="primary" id="generateReport">Generate report</button></div></div>
+</section>
+<section id="report" class="page" hidden>
+<p class="eyebrow">7 · REPORT</p><h1>Health screening report</h1><p class="description">Your demonstration checkup is complete.</p>
+<div class="card"><h2 class="consent-title">Patient checkup summary</h2><div id="reportDetails"></div><div class="info">Sample report — not for clinical use.</div><div class="actions print-hide"><button id="reportBack">Back</button><button id="downloadReport">Download report</button><button id="printReport">Print report</button><button class="primary" id="restart">New checkup</button></div></div>
+</section>
+</div></main>
+<dialog id="dialog"><h2 id="dialogTitle"></h2><p id="dialogText"></p><form method="dialog"><button class="primary">Close</button></form></dialog>
+</body></html>
