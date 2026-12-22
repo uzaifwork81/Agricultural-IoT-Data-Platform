@@ -1,55 +1,104 @@
-// NexVitals Day 4 — frontend-only interactions shared by the separate page files.
-const refreshBtn = document.getElementById("refreshBtn");
-if (refreshBtn) refreshBtn.addEventListener("click", () => {
-  refreshBtn.textContent = "Refreshing...";
-  setTimeout(() => {
-    refreshBtn.textContent = "Refresh status";
-    const connecting = document.querySelector(".status.connecting");
-    if (connecting) { connecting.textContent = "Connected"; connecting.className = "status connected"; }
-    const c = document.getElementById("connectedCount"), p = document.getElementById("connectingCount");
-    if (c) c.textContent = "4"; if (p) p.textContent = "0";
-  }, 800);
-});
-
-const connectionDone = document.getElementById("connectionDone");
-if (connectionDone) {
-  let timer;
-  const run = () => {
-    clearTimeout(timer);
-    const status = document.getElementById("connectionStatus"), progress = document.getElementById("connectionProgress");
-    const message = document.getElementById("connectionMessage"), note = document.getElementById("connectionNote");
-    status.textContent = "Status: Connecting..."; progress.style.width = "42%";
-    message.textContent = "Checking device response / loading"; note.textContent = "";
-    connectionDone.disabled = true; connectionDone.classList.add("disabled");
-    timer = setTimeout(() => {
-      status.textContent = "Status: Connected"; progress.style.width = "100%";
-      message.textContent = "Thermometer response verified"; note.textContent = "Connection verified successfully.";
-      connectionDone.disabled = false; connectionDone.classList.remove("disabled");
-    }, 1800);
-  };
-  document.getElementById("tryAgain").addEventListener("click", run);
-  connectionDone.addEventListener("click", () => location.href = "weight-ready.html");
-  run();
+// Mobile sidebar toggle
+const menuToggle = document.getElementById('menuToggle');
+const sidebar = document.getElementById('sidebar');
+if (menuToggle && sidebar) {
+  menuToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
 }
 
-const confirmSkip = document.getElementById("confirmSkip");
-if (confirmSkip) confirmSkip.addEventListener("click", () => {
-  const selected = document.querySelector('input[name="skipReason"]:checked');
-  const other = document.getElementById("otherReason").value.trim();
-  const reason = other || (selected && selected.value);
-  const note = document.getElementById("skipNote");
-  if (!reason) { note.textContent = "Please select a reason or enter one."; return; }
-  note.textContent = `Skip reason recorded: ${reason}`;
-  setTimeout(() => location.href = "weight-ready.html", 900);
-});
-
-const measureProgress = document.getElementById("measureProgress");
-if (measureProgress) {
-  let value = 0;
-  const timer = setInterval(() => {
-    value += 10; measureProgress.style.width = Math.min(value,100) + "%";
-    if (value >= 100) { clearInterval(timer); location.href = "weight-completed.html"; }
-  }, 350);
+// Device connection retry simulation
+const retryConnBtn = document.getElementById('retryConnBtn');
+const connBar = document.getElementById('connBar');
+const connStatus = document.getElementById('connStatus');
+if (retryConnBtn && connBar && connStatus) {
+  retryConnBtn.addEventListener('click', () => {
+    connBar.style.width = '20%';
+    connStatus.textContent = 'Status: Reconnecting...';
+    setTimeout(() => { connBar.style.width = '65%'; }, 400);
+    setTimeout(() => {
+      connBar.style.width = '100%';
+      connStatus.textContent = 'Status: Connected (verified)';
+    }, 1000);
+  });
 }
-const nextTest = document.getElementById("nextTest");
-if (nextTest) nextTest.addEventListener("click", () => alert("Weight test completed. The next test is outside today's assigned screens."));
+
+// Skip reason form
+const skipForm = document.getElementById('skipForm');
+if (skipForm) {
+  skipForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    window.location.href = 'weight-ready.html';
+  });
+}
+
+// Weight measuring simulation
+const wBar = document.getElementById('wBar');
+const wPct = document.getElementById('wPct');
+const wStatus = document.getElementById('wStatus');
+if (wBar && wPct && wStatus) {
+  let wp = 0;
+  const wTimer = setInterval(() => {
+    wp += 25;
+    if (wp > 100) wp = 100;
+    wBar.style.width = wp + '%';
+    wPct.textContent = wp + '%';
+    if (wp >= 100) {
+      wStatus.textContent = 'Measurement complete!';
+      clearInterval(wTimer);
+      setTimeout(() => { window.location.href = 'weight-completed.html'; }, 700);
+    }
+  }, 600);
+}
+
+// Blood Pressure measuring simulation
+const progressBar = document.getElementById('progressBar');
+const progressPct = document.getElementById('progressPct');
+const statusText = document.getElementById('statusText');
+const statusSub = document.getElementById('statusSub');
+const elapsedTime = document.getElementById('elapsedTime');
+const restartBtn = document.getElementById('restartBtn');
+let bpTimer = null;
+
+function startBPSimulation() {
+  if (!progressBar) return;
+  let pct = 0;
+  let seconds = 0;
+  clearInterval(bpTimer);
+
+  progressBar.style.width = '0%';
+  progressPct.textContent = '0%';
+  statusText.textContent = 'Initializing BP cuff...';
+  statusSub.textContent = 'Preparing cuff inflation (sample mode)';
+  elapsedTime.textContent = '0s';
+
+  bpTimer = setInterval(() => {
+    pct += 20;
+    seconds += 1;
+    if (pct > 100) pct = 100;
+
+    progressBar.style.width = pct + '%';
+    progressPct.textContent = pct + '%';
+    elapsedTime.textContent = seconds + 's';
+
+    if (pct === 20) {
+      statusText.textContent = 'Inflating cuff...';
+      statusSub.textContent = 'Please keep your arm relaxed and steady';
+    } else if (pct === 40) {
+      statusText.textContent = 'Detecting pulse signal...';
+      statusSub.textContent = 'Capturing arterial oscillation waveform';
+    } else if (pct === 60) {
+      statusText.textContent = 'Reading systolic pressure...';
+      statusSub.textContent = 'Hold still while reading stabilizes';
+    } else if (pct === 80) {
+      statusText.textContent = 'Reading diastolic & pulse rate...';
+      statusSub.textContent = 'Deflating cuff smoothly';
+    } else if (pct >= 100) {
+      statusText.textContent = 'Measurement complete!';
+      statusSub.textContent = 'Redirecting to results summary...';
+      clearInterval(bpTimer);
+      setTimeout(() => { window.location.href = 'bp-completed.html'; }, 900);
+    }
+  }, 1000);
+}
+
+if (progressBar) startBPSimulation();
+if (restartBtn) restartBtn.addEventListener('click', startBPSimulation);
